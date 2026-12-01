@@ -7,6 +7,7 @@ const validateId = (req, res, next) => {
     //convierte el parámetro recibido en la URL a número
     const id =
         Number(req.params.id);
+        
     //verifica que el valor sea un entero positivo
     if (
         !Number.isInteger(id)
@@ -21,6 +22,7 @@ const validateId = (req, res, next) => {
     }
     //guarda el id validado dentro de req para utilizarlo posteriormente en el controlador
     req.id = id;
+
     //permite continuar con la ejecución del siguiente middleware o del controlador correspondiente
     next();
 };
@@ -29,12 +31,14 @@ const validateId = (req, res, next) => {
 const validateProduct = (req, res, next) => {
     //crea un arreglo para almacenar posibles errores
     const errores = [];
+
     //extrae los datos enviados en el body de la petición
     const {
         nombre,
         precio,
         stock
     } = req.body;
+
     //verifica que exista un nombre
     if (!nombre) {
 

@@ -1,0 +1,43 @@
+<%- include("partials/head.ejs") %>
+
+    <header class="top-nav">
+        <div class="nav-logo">
+            <span class="logo-text">Patitas PetShop</span>
+        </div>
+
+        <div class="nav-team">
+            <span>Alumnos: Juliana Sciaini & Máximo Albarracín</span>
+        </div>
+
+        <div class="nav-actions">
+            <a href="/dashboard" class="btn-secondary">Volver al Dashboard</a>
+        </div>
+    </header>
+
+    <main class="login-container">
+        <section class="login-card">
+            <h2>Crear Administrador</h2>
+            <p class="login-desc">Registra un nuevo usuario para el panel de administracion</p>
+
+            <form id="crearAdminForm">
+                <div class="form-group">
+                    <label for="nuevoUsuario">Nombre de Usuario</label>
+                    <input type="text" id="nuevoUsuario" placeholder="Ej: admin3" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nuevaPassword">Contraseña</label>
+                    <input type="password" id="nuevaPassword" placeholder="Minimo 4 caracteres" required>
+                </div>
+
+                <div id="adminError" class="alert-error" style="display: none;"></div>
+                <div id="adminExito" class="alert-success" style="display: none;"></div>
+
+                <button type="submit" class="btn-primary">Registrar Administrador</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="/js/crear-admin.js"></script>
+
+<%- include("partials/footer.ejs") %>

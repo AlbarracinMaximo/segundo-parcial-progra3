@@ -10,6 +10,7 @@ const createVenta = async (req, res) => {
     try {
         // Extraemos los datos enviados en JSON desde carrito.js (ya parseados por express.json())
         const { nombre_cliente, total, productos } = req.body;
+        
         // Validamos que lleguen todos los campos obligatorios y que el carrito tenga al menos 1 producto
         if (!nombre_cliente || !total || !Array.isArray(productos) || productos.length === 0) {
             // 400 = Bad Request. Con return cortamos la ejecucion aca

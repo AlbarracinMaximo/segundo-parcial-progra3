@@ -4,9 +4,11 @@ import connection from "../database/db.js";
 
 // Objeto que agrupa las operaciones de base de datos para ventas
 const VentasModel = {
+
     // 1. Inserta el registro principal en la tabla ventas
     // NOW() es una funcion de MySQL que guarda automaticamente la fecha y hora actual
     async insertVenta(nombre_cliente, total) {
+        
         // Los placeholders "?" evitan ataques de inyeccion SQL
         const [result] = await connection.query(
             "INSERT INTO ventas (nombre_cliente, fecha, total) VALUES (?, NOW(), ?)",

@@ -7,9 +7,11 @@ const getProducts = async (req, res) => {
         //solicita al modelo todos los productos activos
         const products =
             await ProductModel.getAllProducts();
+
         //devuelve los productos obtenidos en formato JSON
         res.status(200).json(products);
     } catch (error) {
+
         //si ocurre un error devuelve código 500 (Internal Server Error)
         res.status(500).json({
             error: error.message
@@ -49,6 +51,7 @@ const getProductsAdmin = async (req, res) => {
         const products =
             await ProductModel
                 .getAllProductsAdmin();
+
         //devuelve el listado completo
         res.status(200)
             .json(products);
@@ -132,11 +135,13 @@ const updateProduct = async (req, res) => {
     try {
         //obtiene el id validado por el middleware
         const id = req.id;
+
         //envía al modelo el id y los nuevos datos
         await ProductModel.updateProduct(
             id,
             req.body
         );
+
         //informa que el producto fue actualizado
         res.status(200).json({
             mensaje:
@@ -159,8 +164,10 @@ const deleteProduct = async (req, res) => {
     try {
         //obtiene el id validado por el middleware
         const id = req.id;
+
         //cambia el estado del producto a inactivo
         await ProductModel.deactivateProduct(id);
+        
         //informa que el producto fue desactivado
         res.status(200).json({
             mensaje: "Producto desactivado correctamente"

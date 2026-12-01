@@ -10,18 +10,12 @@ import express from "express";
 import cors from "cors";
 // Traemos las variables de entorno (por ejemplo, el puerto del servidor) desde environments.js
 import environments from "./src/config/environments.js";
-// Importamos el modulo con las rutas de administracion (como el login)
-import adminRoutes from "./src/routes/admin.routes.js";
 //Importa la conexión a la base de datos, permite ejecutar consultas SQL desde este archivo
 import connection from "./src/database/db.js";
-//Importa el modulo con las rutas de los productos
-import productRoutes from "./src/routes/product.routes.js";
-// Importa el modulo con las rutas de ventas
-import ventasRoutes from "./src/routes/ventas.routes.js";
+// Importamos todas las rutas centralizadas desde el archivo de barril routes/index.js
+import { adminRoutes, productRoutes, ventasRoutes, viewRoutes } from "./src/routes/index.js";
 // Importamos __dirname y join para ubicar las carpetas de vistas EJS y archivos estaticos
 import { __dirname, join } from "./src/utils/index.js";
-// Importamos las rutas que renderizan las vistas EJS del administrador
-import viewRoutes from "./src/routes/view.routes.js";
 
 
 /*==================
@@ -29,6 +23,7 @@ import viewRoutes from "./src/routes/view.routes.js";
 ==================*/
 // Creamos una instancia de aplicacion de Express; app contendra todos los metodos para crear rutas, recibir peticiones, enviar respuestas e iniciar el servidor
 const app = express();
+
 // Guardamos el puerto traido del .env (si no existe, usa el 3000 por defecto)
 const PORT = environments.port || 3000;
 

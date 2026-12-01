@@ -24,3 +24,9 @@ export const vistaEditarProducto = (req, res) => {
         title: "Editar Producto"
     });
 };
+
+export const vistaCrearAdmin = (req, res) => {
+    res.render("crear-admin", {
+        title: "Crear Administrador"
+    });
+};
